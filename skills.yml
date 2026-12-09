@@ -1,0 +1,104 @@
+# The skills on the site, in the order the home page lists them.
+#
+# skills/<slug>.md is the author's SKILL.md byte for byte at `commit`. Never
+# edit those files by hand: add or update a skill with
+#   npm run add-skill -- <owner/repo> <path/to/SKILL.md>
+# and check them all against GitHub with
+#   npm run verify-skills
+#
+# A skill is listed only if it is complete in one file (no scripts or other
+# files beside it), safe, and licensed so we may copy it. `summary` is our
+# plain description of what it does, not a verdict on how good it is.
+#
+# covers: technical | geo | content
+
+- slug: robots-ai-crawler-audit
+  summary: Audits robots.txt and firewall rules for AI search and training bots, and checks that search bots really get your pages.
+  covers: [geo, technical]
+  source:
+    repo: zhuyansen/geo-seo-skills
+    path: skills/robots-ai-crawler-audit/SKILL.md
+    commit: 5ff9f50cb8e46f9156ec10918a19a219884f3bf6
+    committed: 2026-12-03
+  license: MIT
+  license_file: zhuyansen--geo-seo-skills.txt
+  author: Jason Zhu (Yansen Zhu)
+  added: 2026-12-08
+
+- slug: llms-txt-validator
+  summary: Generates and validates /llms.txt, /llms-full.txt, discovery headers and clean .md twins of your pages.
+  covers: [geo]
+  source:
+    repo: zhuyansen/geo-seo-skills
+    path: skills/llms-txt-validator/SKILL.md
+    commit: 5ff9f50cb8e46f9156ec10918a19a219884f3bf6
+    committed: 2026-12-03
+  license: MIT
+  license_file: zhuyansen--geo-seo-skills.txt
+  author: Jason Zhu (Yansen Zhu)
+  added: 2026-12-08
+
+- slug: on-page
+  summary: "A fast technical and on-page check, then structural fixes: server-rendered HTML, indexability, title, H1, Q&A headings."
+  covers: [technical, content]
+  source:
+    repo: Illyism/seo-skills
+    path: seo/on-page/SKILL.md
+    commit: 8611e46c9252823953d743c0ba5dc55e9d8c4649
+    committed: 2026-12-03
+  license: MIT
+  license_file: Illyism--seo-skills.txt
+  author: Ilias Ism
+  added: 2026-12-08
+
+- slug: seo-title-optimization
+  summary: Rewrites and audits page titles and title tags, including H1 alignment and bulk fixes.
+  covers: [content]
+  source:
+    repo: Illyism/seo-skills
+    path: seo/seo-title-optimization/SKILL.md
+    commit: 8611e46c9252823953d743c0ba5dc55e9d8c4649
+    committed: 2026-12-03
+  license: MIT
+  license_file: Illyism--seo-skills.txt
+  author: Ilias Ism
+  added: 2026-12-08
+
+- slug: geo-citability
+  summary: Scores how likely ChatGPT, Claude, Perplexity and Gemini are to quote a page, with rewrite suggestions.
+  covers: [geo, content]
+  source:
+    repo: zubair-trabzada/geo-seo-claude
+    path: skills/geo-citability/SKILL.md
+    commit: 989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c
+    committed: 2026-10-05
+  license: MIT
+  license_file: zubair-trabzada--geo-seo-claude.txt
+  author: Zubair Trabzada
+  added: 2026-12-08
+
+- slug: schema-org-graph-builder
+  summary: Builds and audits linked Schema.org JSON-LD with stable @id references.
+  covers: [technical]
+  source:
+    repo: zhuyansen/geo-seo-skills
+    path: skills/schema-org-graph-builder/SKILL.md
+    commit: 5ff9f50cb8e46f9156ec10918a19a219884f3bf6
+    committed: 2026-12-03
+  license: MIT
+  license_file: zhuyansen--geo-seo-skills.txt
+  author: Jason Zhu (Yansen Zhu)
+  added: 2026-12-08
+
+- slug: vs-and-alternatives
+  summary: Builds comparison and alternatives pages on real pricing and real reasons people switch.
+  covers: [content]
+  source:
+    repo: Illyism/seo-skills
+    path: seo/vs-and-alternatives/SKILL.md
+    commit: 8611e46c9252823953d743c0ba5dc55e9d8c4649
+    committed: 2026-12-03
+  license: MIT
+  license_file: Illyism--seo-skills.txt
+  author: Ilias Ism
+  added: 2026-12-08

@@ -1,0 +1,18 @@
+{
+  "name": "rankingskills",
+  "description": "Hand-picked SEO & GEO skills, tested on real sites.",
+  "homepage": "https://rankingskills.com",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "add-skill": "node scripts/add-skill.mjs",
+    "verify-skills": "node scripts/verify-skills.mjs",
+    "readme": "node scripts/readme.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
