@@ -18,9 +18,10 @@ Each skill here is a single file: its author's `SKILL.md`, unchanged and pinned 
 | [geo-citability](https://rankingskills.com/skills/geo-citability/) | Scores how likely ChatGPT, Claude, Perplexity and Gemini are to quote a page, with rewrite suggestions. | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/skills/geo-citability/SKILL.md) | MIT |
 | [schema-org-graph-builder](https://rankingskills.com/skills/schema-org-graph-builder/) | Builds and audits linked Schema.org JSON-LD with stable @id references. | [zhuyansen/geo-seo-skills](https://github.com/zhuyansen/geo-seo-skills/blob/5ff9f50cb8e46f9156ec10918a19a219884f3bf6/skills/schema-org-graph-builder/SKILL.md) | MIT |
 | [vs-and-alternatives](https://rankingskills.com/skills/vs-and-alternatives/) | Builds comparison and alternatives pages on real pricing and real reasons people switch. | [Illyism/seo-skills](https://github.com/Illyism/seo-skills/blob/8611e46c9252823953d743c0ba5dc55e9d8c4649/seo/vs-and-alternatives/SKILL.md) | MIT |
+| [in-your-own-words](https://rankingskills.com/skills/in-your-own-words/) | Has the agent restate, in its own words, what it thinks your goals are and the problem you're solving, so you can correct it before it starts. | [cursor/plugins](https://github.com/cursor/plugins/blob/317409ed175db476b48faf419dd5625b6c140201/pstack/skills/in-your-own-words/SKILL.md) | MIT |
 <!-- skills:end -->
 
-The raw text of each skill is in [`skills/`](skills/). Its source, commit and license are in [`skills.yml`](skills.yml).
+The raw text of each skill is in [`skills/`](skills/). Its source, commit, license and categories are in [`skills.yml`](skills.yml); the categories themselves are in [`categories.yml`](categories.yml).
 
 ## What gets listed
 
@@ -40,7 +41,7 @@ npm install
 npm run add-skill -- owner/repo path/to/SKILL.md
 ```
 
-`add-skill` refuses a skill whose folder holds other files, or whose repo has no license. It writes `skills/<name>.md` and the license file, then prints an entry for `skills.yml`. Add the entry with a one-line `summary` and its `covers`, then run `npm run readme` to update the table.
+`add-skill` refuses a skill whose folder holds other files, or that no license covers. In a repo that holds many plugins, the license file nearest the skill counts. It writes `skills/<name>.md` and the license file, then prints an entry for `skills.yml`. Add the entry with a one-line `summary` and its `covers` (keys from [`categories.yml`](categories.yml)), then run `npm run readme` to update the table.
 
 `npm run verify-skills` checks every skill and license against GitHub at its pinned commit.
 

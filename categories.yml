@@ -1,0 +1,61 @@
+# The categories a skill can be filed under, in the order the site lists them.
+# A skill's `covers` in skills.yml names one or more of these keys. The site
+# shows a category's filter once at least one skill is filed under it.
+#
+# key: what skills.yml uses. label: the filter's name. short: the tag beside
+# each skill. about: what belongs here, so skills get filed the same way.
+
+- key: technical
+  label: Technical SEO
+  short: Technical
+  about: Crawling, indexing, rendering, robots.txt, sitemaps, redirects, site speed.
+
+- key: on-page
+  label: On-page SEO
+  short: On-page
+  about: Titles, meta descriptions, headings and the structure of one page.
+
+- key: schema
+  label: Schema markup
+  short: Schema
+  about: Structured data and JSON-LD, for rich results and knowledge graphs.
+
+- key: keywords
+  label: Keyword research
+  short: Keywords
+  about: What people search for, search intent, topic clusters.
+
+- key: links
+  label: Links
+  short: Links
+  about: Internal links, backlinks, outreach.
+
+- key: local
+  label: Local SEO
+  short: Local
+  about: Google Business Profile, location pages, reviews, consistent name, address and phone.
+
+- key: geo
+  label: GEO / AI search
+  short: GEO
+  about: Being found and quoted by ChatGPT, Claude, Perplexity and Google's AI answers; llms.txt; AI crawlers.
+
+- key: content
+  label: Content
+  short: Content
+  about: Planning, writing and rewriting pages and posts, comparison pages included.
+
+- key: video
+  label: Video
+  short: Video
+  about: YouTube and video SEO, scripts, titles, descriptions, chapters, transcripts.
+
+- key: analytics
+  label: Analytics
+  short: Analytics
+  about: Search Console, GA4, rank tracking, reports.
+
+- key: workflow
+  label: Workflow
+  short: Workflow
+  about: "How the agent works with you: checking it understood the task, catching you up, explaining its work."

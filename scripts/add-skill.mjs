@@ -1,20 +1,23 @@
 #!/usr/bin/env node
 // Add or update one skill. Downloads its SKILL.md byte for byte at a pinned
-// commit into skills/<slug>.md, saves the repo's license text into licenses/,
-// and prints the skills.yml entry to fill in.
+// commit into skills/<slug>.md, saves the text of the license that covers it
+// into licenses/, and prints the skills.yml entry to fill in.
 //
 //   node scripts/add-skill.mjs <owner/repo> <path/to/SKILL.md> [--ref <branch|tag|sha>] [--slug <name>]
 //
 // It refuses a skill whose folder holds other files (copying SKILL.md alone
-// would not give the whole skill) and a repo with no license (we could only
-// link to it, not copy it).
+// would not give the whole skill) and one that no license covers (we could
+// only link to it, not copy it). The license is the nearest license file in
+// the skill's folder or a folder above it, else the repo's own.
 
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { posix, resolve } from 'node:path';
-import { api, licenseFileName, licenseOf, rawFile } from './github.mjs';
+import { parse } from 'yaml';
+import { api, isLicenseFile, licenseFileName, licenseOf, rawFile } from './github.mjs';
 
 const root = resolve(import.meta.dirname, '..');
+const categories = parse(await readFile(resolve(root, 'categories.yml'), 'utf8')).map((c) => c.key);
 const args = process.argv.slice(2);
 const flag = (name) => {
   const i = args.indexOf(name);
@@ -39,16 +42,20 @@ const committed = commit.commit.committer.date.slice(0, 10);
 const dir = posix.dirname(path);
 if (dir !== '.') {
   const listing = await api(`/repos/${repo}/contents/${dir}?ref=${sha}`);
-  const others = listing.map((f) => f.name).filter((name) => name !== posix.basename(path));
+  const others = listing.filter((f) => f.name !== posix.basename(path) && !isLicenseFile(f)).map((f) => f.name);
   if (others.length) {
     console.error(`Not self-contained: ${dir}/ also holds ${others.join(', ')}. Copying ${posix.basename(path)} alone would not give the whole skill.`);
     process.exit(1);
   }
 }
 
-const license = await licenseOf(repo, sha);
+const license = await licenseOf(repo, sha, path);
 if (!license) {
-  console.error(`${repo} has no license GitHub can detect at ${sha.slice(0, 7)}: we can link to it, not copy it.`);
+  console.error(`No license covers ${path} in ${repo} at ${sha.slice(0, 7)}: we can link to it, not copy it.`);
+  process.exit(1);
+}
+if (!license.spdx) {
+  console.error(`Can't tell which license ${license.path} is. Read it, and add the skill only if it allows copying.`);
   process.exit(1);
 }
 
@@ -68,7 +75,7 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
 }
 
 const licenseBytes = await rawFile(repo, sha, license.path);
-const licenseFile = licenseFileName(repo);
+const licenseFile = licenseFileName(repo, license.dir);
 await mkdir(resolve(root, 'skills'), { recursive: true });
 await mkdir(resolve(root, 'licenses'), { recursive: true });
 
@@ -79,11 +86,11 @@ await writeFile(resolve(root, 'licenses', licenseFile), licenseBytes);
 
 const holder = licenseBytes.toString('utf8').match(/^\s*Copyright\s+(?:\(c\)|©)?\s*(?:\d{4}(?:\s*[-–]\s*(?:\d{4}|present))?,?\s*)?(.+?)\s*$/im)?.[1] ?? '';
 const lines = (text.match(/\n/g) ?? []).length;
-console.log(`${before ? (before.equals(bytes) ? 'Unchanged' : 'Updated') : 'Added'} skills/${slug}.md (${lines} lines) from ${repo}@${sha.slice(0, 7)}, ${committed}; license ${license.spdx} in licenses/${licenseFile}`);
+console.log(`${before ? (before.equals(bytes) ? 'Unchanged' : 'Updated') : 'Added'} skills/${slug}.md (${lines} lines) from ${repo}@${sha.slice(0, 7)}, ${committed}; license ${license.spdx} (${license.path}) in licenses/${licenseFile}`);
 console.log(`
 - slug: ${slug}
   summary: TODO one plain sentence on what it does
-  covers: [TODO]
+  covers: [TODO]  # one or more of: ${categories.join(', ')}
   source:
     repo: ${repo}
     path: ${path}

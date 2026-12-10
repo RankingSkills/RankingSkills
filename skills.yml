@@ -9,8 +9,7 @@
 # A skill is listed only if it is complete in one file (no scripts or other
 # files beside it), safe, and licensed so we may copy it. `summary` is our
 # plain description of what it does, not a verdict on how good it is.
-#
-# covers: technical | geo | content
+# `covers` names one or more categories from categories.yml, most fitting first.
 
 - slug: robots-ai-crawler-audit
   summary: Audits robots.txt and firewall rules for AI search and training bots, and checks that search bots really get your pages.
@@ -40,7 +39,7 @@
 
 - slug: on-page
   summary: "A fast technical and on-page check, then structural fixes: server-rendered HTML, indexability, title, H1, Q&A headings."
-  covers: [technical, content]
+  covers: [on-page, technical]
   source:
     repo: Illyism/seo-skills
     path: seo/on-page/SKILL.md
@@ -53,7 +52,7 @@
 
 - slug: seo-title-optimization
   summary: Rewrites and audits page titles and title tags, including H1 alignment and bulk fixes.
-  covers: [content]
+  covers: [on-page]
   source:
     repo: Illyism/seo-skills
     path: seo/seo-title-optimization/SKILL.md
@@ -79,7 +78,7 @@
 
 - slug: schema-org-graph-builder
   summary: Builds and audits linked Schema.org JSON-LD with stable @id references.
-  covers: [technical]
+  covers: [schema]
   source:
     repo: zhuyansen/geo-seo-skills
     path: skills/schema-org-graph-builder/SKILL.md
@@ -102,3 +101,16 @@
   license_file: Illyism--seo-skills.txt
   author: Ilias Ism
   added: 2026-12-08
+
+- slug: in-your-own-words
+  summary: Has the agent restate, in its own words, what it thinks your goals are and the problem you're solving, so you can correct it before it starts.
+  covers: [workflow]
+  source:
+    repo: cursor/plugins
+    path: pstack/skills/in-your-own-words/SKILL.md
+    commit: 317409ed175db476b48faf419dd5625b6c140201
+    committed: 2026-12-09
+  license: MIT
+  license_file: cursor--plugins--pstack.txt
+  author: Lauren Tan
+  added: 2026-12-09

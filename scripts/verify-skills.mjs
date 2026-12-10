@@ -19,9 +19,9 @@ for (const e of entries) {
   const local = await readFile(resolve(root, 'skills', `${e.slug}.md`));
   const upstream = await rawFile(repo, commit, path);
   if (!local.equals(upstream)) problems.push('skill text differs from the pinned commit');
-  const license = await licenseOf(repo, commit);
+  const license = await licenseOf(repo, commit, path);
   if (!license) {
-    problems.push('repo has no detectable license at the pinned commit');
+    problems.push('no license covers the skill at the pinned commit');
   } else {
     if (license.spdx !== e.license) problems.push(`license is ${license.spdx}, skills.yml says ${e.license}`);
     const localLicense = await readFile(resolve(root, 'licenses', e.license_file));
